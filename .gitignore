@@ -7,3 +7,10 @@ dist
 .vercel
 MamadOS *-project/
 .claude/
+
+# iOS
+ios/Secrets.xcconfig
+ios/*.xcodeproj
+ios/build/
+DerivedData/
+xcuserdata/

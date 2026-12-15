@@ -17,3 +17,14 @@ npm run icons            # regenera los íconos de public/icons
 - Simular tiempo: ya no hay `lastTs` en localStorage; las pruebas de tiempo están en `npm test`.
 - Easter egg del sol (3 toques): solo con `npm run dev`.
 - Las variables `VITE_*` se incrustan al hacer build: si las cambias en Vercel, redeploy.
+
+## iPhone (widgets nativos)
+
+`ios/` es una app SwiftUI + extensión de widgets (agua, comida, estado) que hablan con la misma API de Vercel.
+Requiere Xcode, `brew install xcodegen` y `ios/Secrets.xcconfig` (copia `Secrets.xcconfig.example`; no se sube a git).
+
+```bash
+ios/install.sh   # compila firmado e instala en tu iPhone conectado por cable
+```
+
+Con una cuenta Apple gratuita la app caduca a los 7 días: vuelve a correr el script. Los sprites se regeneran con `node scripts/make-sprites.mjs`.
