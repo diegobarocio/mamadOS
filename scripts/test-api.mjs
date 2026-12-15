@@ -19,7 +19,11 @@ globalThis.fetch = async (url, opt) => {
   if (u.includes('strava.com/api/v3/activities/')) { stravaCalls++; return new Response(JSON.stringify({ id: 777, sport_type: 'Ride', moving_time: 3000, start_date: new Date(Date.now() - 600000).toISOString() }), { status: 200 }); }
   throw new Error('fetch inesperado ' + u);
 };
-const { default: handler } = await import('../api/[...route].js');
+const { handle } = await import('../api/_lib/router.js');
+const entries = { connect: (await import('../api/strava/connect.js')).default, callback: (await import('../api/strava/callback.js')).default, webhook: (await import('../api/strava/webhook.js')).default, subscribe: (await import('../api/strava/subscribe.js')).default, sync: (await import('../api/strava/sync.js')).default };
+const catchAll = (await import('../api/[...route].js')).default;
+// Igual que Vercel: las rutas strava/* entran por su archivo, el resto por el catch-all
+const handler = (req, res) => { const m = /^\/api\/strava\/(\w+)/.exec(req.url); return (m ? entries[m[1]] : catchAll)(req, res); };
 const { setJson } = await import('../api/_lib/store.js');
 
 async function call(method, path, { body, token = true } = {}) {
