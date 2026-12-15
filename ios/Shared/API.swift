@@ -10,7 +10,8 @@ enum API {
     struct Failure: Error { let message: String }
 
     static func call(_ path: String, post body: [String: Any]? = nil) async throws -> Envelope {
-        var req = URLRequest(url: Config.baseURL.appendingPathComponent("api/\(path)"))
+        // URL(string:) y no appendingPathComponent: este último codifica el "?" de "state?open=1" y daba 404.
+        var req = URLRequest(url: URL(string: "api/\(path)", relativeTo: Config.baseURL)!)
         req.timeoutInterval = 12
         req.setValue(Config.token, forHTTPHeaderField: "x-app-token")
         if let body {
