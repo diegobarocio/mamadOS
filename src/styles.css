@@ -54,6 +54,22 @@ button { cursor: pointer; font: inherit; touch-action: manipulation; }
 .dock { display: flex; gap: 14px; padding: 8px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); }
 .dock-i { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; padding: 0; }
 
+.gate { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.gate input { padding: 8px 10px; border: 2px solid var(--ink); background: var(--paper); font-size: 16px; }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chips.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.chip { padding: 6px 2px; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; font-size: 13px; font-weight: 600; color: var(--ink); min-height: 34px; }
+.chips.five .chip { font-size: 11px; padding: 6px 0; }
+.chip.on { background: #FFE8A3; box-shadow: 2px 2px 0 var(--ink); }
+.chip:active { transform: translate(1px, 1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.newbeto { width: 100%; background: #FFC8DD; }
+.glass-wrap { position: relative; }
+.glass { padding: 2px 8px; background: #C4E6FF; border: 2px solid var(--ink); border-radius: 4px; font-size: 13px; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); color: var(--ink); }
+.glass:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.pop { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font-family: 'Silkscreen', monospace; font-size: 18px; font-weight: 700; color: #1F9E3A; text-shadow: 2px 2px 0 var(--ink); pointer-events: none; animation: pop 0.9s ease-out forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, -8px) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1); } }
+
 /* ---------- Escritorio: composición absoluta 1440x960 escalada para caber ---------- */
 @media (min-width: 1100px) {
   .scaler { width: calc(1440px * var(--k)); height: calc(960px * var(--k)); margin: 0 auto; }
@@ -67,8 +83,10 @@ button { cursor: pointer; font: inherit; touch-action: manipulation; }
   .w-log { position: absolute; left: 1100px; top: 372px; width: 316px; }
   .w-coach { position: absolute; left: 794px; top: 392px; width: 280px; }
   .w-secret { position: absolute; left: 794px; top: 620px; width: 280px; }
-  .trash { position: absolute; left: 1326px; top: 760px; }
-  .lostnote { position: absolute; left: 1110px; top: 770px; width: 196px; }
+  .w-meal { position: absolute; left: 1100px; top: 632px; width: 316px; }
+  .w-strava { position: absolute; left: 794px; top: 734px; width: 280px; }
+  .trash { position: absolute; left: 18px; top: 500px; }
+  .lostnote { position: absolute; left: 132px; top: 826px; width: 400px; }
   .dock { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
   .dock-i { cursor: default; }
 }
@@ -85,8 +103,8 @@ button { cursor: pointer; font: inherit; touch-action: manipulation; }
   .clock { font-size: 14px; }
   .desk > * { order: 20; }
   .menubar { order: 0; }
-  .w-wey { order: 1; margin-top: 6px; } .w-stats { order: 2; } .w-coach { order: 3; } .w-evo { order: 4; }
-  .w-log { order: 5; } .w-chart { order: 6; } .w-secret { order: 7; } .lostnote { order: 8; }
+  .w-wey { order: 1; margin-top: 6px; } .w-stats { order: 2; } .w-meal { order: 3; } .w-strava { order: 4; } .w-coach { order: 5; } .w-evo { order: 6; }
+  .w-log { order: 7; } .w-chart { order: 8; } .w-secret { order: 9; } .lostnote { order: 10; }
   .w-coach { margin: 4px 4px; }
   .scene { height: 300px; }
   .sun { right: 16px; width: 44px; height: 44px; }
@@ -97,5 +115,6 @@ button { cursor: pointer; font: inherit; touch-action: manipulation; }
   .act-hint { font-size: 9px; }
   .evo { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 14px; -webkit-overflow-scrolling: touch; }
   .evo-cell { min-width: 78px; }
+  .chips:not(.five) .chip { font-size: 11.5px; }
   .dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 10; }
 }
