@@ -1,0 +1,27 @@
+{
+  "name": "mamados",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node scripts/test-logic.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
+    "posthog-js": "^1.460.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
